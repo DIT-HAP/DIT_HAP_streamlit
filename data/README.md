@@ -23,17 +23,24 @@ form the upstream↔downstream contract (see `src/data/config.py`):
 (datasets with replicates only) `imputation_statistics.tsv`.
 
 **Sign convention:** upstream reports depletion as **negative** LFC and
-**negative** fitted parameters A/DR (since `29f1aba`, 2026-09-09; release
-regenerated 2026-09-17); more negative means stronger or faster depletion.
-`insertion_weights.tsv` is long-format (one row per insertion × timepoint ×
-gene).
+**negative** fitted parameters A/DR (since `29f1aba`, 2026-09-09); more
+negative means stronger or faster depletion. The 2026-11-19 release adds the
+`DPD` and `t_plateau` fit columns. `insertion_weights.tsv` is long-format
+(one row per insertion × timepoint × gene).
 
-`gene_level/all_coding_genes_with_DIT_HAP_clustering.tsv` is downstream-generated:
-it joins the HD release's fitting results with the selected clustering variant
-from `DIT_HAP_analysis`
-(`results/clustering/HD_DIT_HAP/kmeans_direct9/final_clusters.tsv`).
+`gene_level/all_coding_genes_with_DIT_HAP_clustering.tsv` is downstream-generated
+for the HD dataset. Its gene universe is
+`resource/collected_pombe_gene_features.csv`; the fit columns (DR, DL, Cluster)
+come from the HD release and the selected clustering variant from
+`DIT_HAP_analysis`
+(`results/3b_clustering/HD_DIT_HAP/kmeans_direct9/final_clusters.tsv`). Genes
+outside that fitted/clustered set keep their annotation columns with blank
+fit columns.
 
-**To refresh:** `cp -r <upstream>/projects/{project}/release/* data/raw/{dataset}/`.
+**To refresh:** copy the files listed above from
+`<upstream>/projects/{project}/release/` into `data/raw/{dataset}/` (copying
+the whole `release/` folder is fine; extra upstream files are not read). The
+current copy is the upstream 2026-11-18/19 rerun.
 
 ## `resource/pombase_data/{version}/` — upstream reference data
 
